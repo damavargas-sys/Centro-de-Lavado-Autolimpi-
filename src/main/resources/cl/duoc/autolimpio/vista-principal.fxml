@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="600.0" prefWidth="950.0" stylesheets="@estilos.css"
+            xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
+            fx:controller="cl.duoc.autolimpio.PrincipalController">
+
+    <top>
+        <VBox spacing="10.0">
+            <padding><Insets bottom="10.0" left="20.0" right="20.0" top="15.0"/></padding>
+            <Label styleClass="titulo-principal" text="Centro de Lavado AutoLimpio - Gestión de Órdenes"/>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Label text="Buscar (Orden o RUT/Nombre):"/>
+                <TextField fx:id="txtBuscar" prefWidth="260.0" promptText="Ej: LAV-001 o 12.345.678-9"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button onAction="#abrirFormularioNuevo" styleClass="boton-primario" text="+ Nuevo Servicio"/>
+                <Button onAction="#abrirFormularioEditar" styleClass="boton-secundario" text="Editar Seleccionado"/>
+                <Button onAction="#eliminarSeleccionado" styleClass="boton-peligro" text="Eliminar"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox>
+            <padding><Insets bottom="15.0" left="20.0" right="20.0" top="5.0"/></padding>
+            <TableView fx:id="tablaServicios" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" prefWidth="100.0" text="Código"/>
+                    <TableColumn fx:id="colTipo" prefWidth="110.0" text="Tipo Vehículo"/>
+                    <TableColumn fx:id="colPatente" prefWidth="100.0" text="Patente"/>
+                    <TableColumn fx:id="colCliente" prefWidth="240.0" text="Cliente"/>
+                    <TableColumn fx:id="colLavado" prefWidth="100.0" text="Lavado"/>
+                    <TableColumn fx:id="colEstado" prefWidth="120.0" text="Estado"/>
+                    <TableColumn fx:id="colCosto" prefWidth="120.0" text="Costo Total ($)"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+</BorderPane>
